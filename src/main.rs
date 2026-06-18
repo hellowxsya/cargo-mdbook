@@ -1,22 +1,30 @@
+//! cargo-mdbook - A tool for building and testing mdbook books in cargo
+//!
+//! Path of books will be read from `Cargo.toml` like this:
+//! ```toml
+//! [package.metadata.mdbook]
+//! members = [
+//!     "docs/en",
+//!     "docs/zh_cn"
+//! ]
+//! ```
+//! After that, `mdbook` will be run on each target with the given command.
+//! You can use `cargo build`, `cargo test`, `cargo clean`, `cargo watch`, and `cargo serve`.
+
 use std::{os::unix::process::CommandExt, process::Child};
 
 mod metadata;
 
 /// cargo-mdbook - A tool for building and testing mdbook books in cargo
-///
-/// Path of books will be read from `Cargo.toml` like this:
-/// ```toml
-/// [package.metadata.mdbook]
-/// members = [
-///     "docs/en",
-///     "docs/zh_cn"
-/// ]
-/// ```
-/// After that, `mdbook` will be run on each target with the given command.
-/// You can use `cargo build`, `cargo test`, `cargo clean`, `cargo watch`, and `cargo serve`.
-#[derive(Clone, Debug, bpaf::Bpaf)]
+#[derive(Debug, Clone, bpaf::Bpaf)]
 #[bpaf(options, version)]
-enum Cli {
+enum Option {
+    #[bpaf(command("mdbook"))]
+    Mdbook(#[bpaf(external(mdbook))] Mdbook),
+}
+
+#[derive(Clone, Debug, bpaf::Bpaf)]
+pub enum Mdbook {
     /// Builds book(s) from its markdown files
     #[bpaf(command("build"))]
     Build,
@@ -56,15 +64,17 @@ fn main() -> anyhow::Result<()> {
     // Get the target from cargo metadata
     let metadata = metadata::get_metadata()?;
     let targets = metadata.mdbook.members;
-    let cmd = cli().run();
+    let opt = option().run();
 
     // Convert the command to a string
-    let cmd: &str = match cmd {
-        Cli::Build => "build",
-        Cli::Test => "test",
-        Cli::Clean => "clean",
-        Cli::Watch => "watch",
-        Cli::Serve => "serve",
+    let cmd: &str = match opt {
+        Option::Mdbook(mdbook) => match mdbook {
+            Mdbook::Build => "build",
+            Mdbook::Test => "test",
+            Mdbook::Clean => "clean",
+            Mdbook::Watch => "watch",
+            Mdbook::Serve => "serve",
+        },
     };
     // Run the command on each target
     run_cmd(cmd, &targets)?;
