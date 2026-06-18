@@ -1,0 +1,22 @@
+[package]
+name = "cargo-mdbook"
+version = "0.1.0"
+edition = "2024"
+authors = [ "hello_wxs<hello_wxs@zohomail.com>" ]
+description = "A cargo subcommand for generating MDBook documentation"
+license = "MIT OR Apache-2.0"
+repository = "https://codeberg.org/hello_wxs/cargo-mdbook"
+documentation = "https://docs.rs/cargo-mdbook"
+
+[dependencies]
+anyhow = "1.0"
+bpaf = {version = "0.9", features = ["derive", "dull-color"]}
+cargo_metadata = "0.23"
+serde = "1.0"
+serde_json = "1.0"
+
+[package.metadata.mdbook]
+members = [
+    "docs/en",
+    "docs/zh_cn"
+]
