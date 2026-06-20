@@ -3,7 +3,7 @@
 //! Path of books will be read from `Cargo.toml` like this:
 //! ```toml
 //! [package.metadata.mdbook]
-//! members = [
+//! targets = [
 //!     "docs/en",
 //!     "docs/zh_cn"
 //! ]
@@ -43,7 +43,7 @@ pub enum Mdbook {
 }
 fn make_cli(cmd: &str, target: &String) -> anyhow::Result<Child> {
     let process = std::process::Command::new("mdbook")
-        .arg(&cmd)
+        .arg(cmd)
         .arg(target)
         .stdout(std::process::Stdio::null())
         .process_group(0)
@@ -62,8 +62,7 @@ fn run_cmd(cmd: &str, targets: &[String]) -> anyhow::Result<()> {
 }
 fn main() -> anyhow::Result<()> {
     // Get the target from cargo metadata
-    let metadata = metadata::get_metadata()?;
-    let targets = metadata.mdbook.members;
+    let targets = metadata::get_targets()?;
     let opt = option().run();
 
     // Convert the command to a string

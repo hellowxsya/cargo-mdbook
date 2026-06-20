@@ -1,6 +1,6 @@
 [package]
 name = "cargo-mdbook"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 authors = [ "hello_wxs<hello_wxs@zohomail.com>" ]
 description = "A cargo subcommand for generating MDBook documentation"
@@ -16,7 +16,7 @@ serde = "1.0"
 serde_json = "1.0"
 
 [package.metadata.mdbook]
-members = [
+targets = [
     "docs/en",
     "docs/zh_cn"
 ]

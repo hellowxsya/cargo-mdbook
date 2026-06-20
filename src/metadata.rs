@@ -1,5 +1,3 @@
-use anyhow::Context;
-
 #[derive(Debug, serde::Deserialize)]
 pub(crate) struct Metadata {
     pub(crate) mdbook: Mdbook,
@@ -7,12 +5,28 @@ pub(crate) struct Metadata {
 
 #[derive(Debug, serde::Deserialize)]
 pub(crate) struct Mdbook {
-    pub(crate) members: Vec<String>,
+    pub(crate) targets: Vec<String>,
 }
 
-pub(crate) fn get_metadata() -> anyhow::Result<Metadata> {
-    let cmd = cargo_metadata::MetadataCommand::new().exec()?;
-    let root_package = cmd.root_package().context("Faild to get root package")?;
-    let metadata: Metadata = serde_json::from_value(root_package.metadata.clone())?;
-    Ok(metadata)
+pub(crate) fn get_targets() -> anyhow::Result<Vec<String>> {
+    let metadata = cargo_metadata::MetadataCommand::new().exec()?;
+    let crate_packs = metadata.workspace_packages();
+    let mut targets = crate_packs
+        .iter()
+        .filter_map(|package| {
+            serde_json::from_value::<Metadata>(package.metadata.clone())
+                .ok()
+                .map(|meta| meta.mdbook.targets)
+        })
+        .collect::<Vec<Vec<String>>>()
+        .concat();
+    if !metadata.workspace_metadata.is_null() {
+        targets.append(
+            &mut serde_json::from_value::<Metadata>(metadata.workspace_metadata)?
+                .mdbook
+                .targets,
+        );
+    }
+
+    anyhow::Ok(targets)
 }

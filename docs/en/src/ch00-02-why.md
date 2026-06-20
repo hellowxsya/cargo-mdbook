@@ -2,10 +2,17 @@
 
 If you have a large number of `mdbook` projects, using this tool can help you manage them more easily.
 You can write metadata in a `mdbook.toml` file and use this tool to build your book.
-Like this config:
+Like this config (optional):
 ```toml
 [package.metadata.mdbook]
-members = [
+targets = [
+    "docs/en",
+    "docs/zh_cn"
+]
+```
+```toml
+[workspace.metadata.mdbook]
+targets = [
     "docs/en",
     "docs/zh_cn"
 ]
