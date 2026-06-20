@@ -20,3 +20,11 @@
 
 ### Changed
 - change `package.metadata.mdbook.members` to `package.metadata.mdbook.targets`
+
+## [0.2.1] - 2026-06-20
+
+### Added
+- release build optimization
+
+### Fixed
+- README.md

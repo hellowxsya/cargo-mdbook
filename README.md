@@ -7,7 +7,7 @@
 [![VERSION: 0.1.0](https://img.shields.io/badge/version-0.1.0-fedcba.svg)]()
 [![AUTHOR: hello_wxs](https://img.shields.io/badge/author-hello_wxs-white.svg)]()
 
-[en](README.md) | [简体中文](README-zh_cn.md)
+[en](https://codeberg.org/hello_wxs/cargo-mdbook/src/branch/main/README.md) | [简体中文]([README-zh_cn.md](https://codeberg.org/hello_wxs/cargo-mdbook/src/branch/main/README-zh_cn.md))
 </div>
 
 With this tool, you can use `mdbook` in your cargo projects.
@@ -21,12 +21,19 @@ With this tool, you can use `mdbook` in your cargo projects.
 
 ## Why use this tool instead of using `mdbook` directly?
 
-First, if you have a large number of `mdbook` projects, using this tool can help you manage them more easily.
+If you have a large number of `mdbook` projects, using this tool can help you manage them more easily.
 You can write metadata in a `mdbook.toml` file and use this tool to build your book.
-Like this config:
+Like this config (optional):
 ```toml
 [package.metadata.mdbook]
-members = [
+targets = [
+    "docs/en",
+    "docs/zh_cn"
+]
+```
+```toml
+[workspace.metadata.mdbook]
+targets = [
     "docs/en",
     "docs/zh_cn"
 ]
