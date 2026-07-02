@@ -9,7 +9,7 @@ pub(crate) struct Mdbook {
 }
 
 pub(crate) fn get_targets() -> anyhow::Result<Vec<String>> {
-    let metadata = cargo_metadata::MetadataCommand::new().exec()?;
+    let metadata = cargo_metadata::MetadataCommand::new().no_deps().exec()?;
     let crate_packs = metadata.workspace_packages();
     let mut targets = crate_packs
         .iter()
