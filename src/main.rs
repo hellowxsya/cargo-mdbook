@@ -11,6 +11,8 @@
 //! After that, `mdbook` will be run on each target with the given command.
 //! You can use `cargo build`, `cargo test`, `cargo clean`, `cargo watch`, and `cargo serve`.
 
+use std::path::PathBuf;
+
 mod metadata;
 
 /// cargo-mdbook - A tool for building and testing mdbook books in cargo
@@ -22,7 +24,7 @@ enum Option {
 }
 
 #[derive(Clone, Debug, bpaf::Bpaf)]
-pub enum Mdbook {
+enum Mdbook {
     /// Builds book(s) from its markdown files
     #[bpaf(command("build"))]
     Build,
@@ -39,9 +41,9 @@ pub enum Mdbook {
     #[bpaf(command("serve"))]
     Serve,
 }
-fn make_cli(cmd: &str, target: &String) -> anyhow::Result<command_group::GroupChild> {
+fn make_cli(cmd: &str, target: &PathBuf) -> anyhow::Result<command_group::GroupChild> {
     use command_group::CommandGroup;
-    
+
     let process = std::process::Command::new("mdbook")
         .arg(cmd)
         .arg(target)
@@ -50,7 +52,7 @@ fn make_cli(cmd: &str, target: &String) -> anyhow::Result<command_group::GroupCh
         .spawn()?;
     Ok(process)
 }
-fn run_cmd(cmd: &str, targets: &[String]) -> anyhow::Result<()> {
+fn run_cmd(cmd: &str, targets: &[PathBuf]) -> anyhow::Result<()> {
     let mut children = Vec::new();
     for target in targets {
         children.push(make_cli(cmd, target)?);
