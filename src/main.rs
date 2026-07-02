@@ -11,8 +11,6 @@
 //! After that, `mdbook` will be run on each target with the given command.
 //! You can use `cargo build`, `cargo test`, `cargo clean`, `cargo watch`, and `cargo serve`.
 
-use std::{os::unix::process::CommandExt, process::Child};
-
 mod metadata;
 
 /// cargo-mdbook - A tool for building and testing mdbook books in cargo
@@ -41,12 +39,14 @@ pub enum Mdbook {
     #[bpaf(command("serve"))]
     Serve,
 }
-fn make_cli(cmd: &str, target: &String) -> anyhow::Result<Child> {
+fn make_cli(cmd: &str, target: &String) -> anyhow::Result<command_group::GroupChild> {
+    use command_group::CommandGroup;
+    
     let process = std::process::Command::new("mdbook")
         .arg(cmd)
         .arg(target)
         .stdout(std::process::Stdio::null())
-        .process_group(0)
+        .group()
         .spawn()?;
     Ok(process)
 }
