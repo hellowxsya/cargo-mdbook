@@ -22,6 +22,9 @@ pub(crate) fn get_targets() -> anyhow::Result<Vec<PathBuf>> {
                 .parent()
                 .unwrap()
                 .to_path_buf();
+            if package.metadata.is_null() {
+                return None;
+            }
             let metadata: Metadata = serde_json::from_value(package.metadata.clone()).unwrap();
             Some(
                 metadata
@@ -35,7 +38,7 @@ pub(crate) fn get_targets() -> anyhow::Result<Vec<PathBuf>> {
         .flatten()
         .collect::<Vec<_>>();
     if !metadata.workspace_metadata.is_null() {
-        let toml_path = metadata.workspace_root.parent().unwrap().to_path_buf();
+        let toml_path = metadata.workspace_root.to_path_buf();
         targets.append(
             &mut serde_json::from_value::<Metadata>(metadata.workspace_metadata)?
                 .mdbook
