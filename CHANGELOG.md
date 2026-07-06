@@ -28,3 +28,11 @@
 
 ### Fixed
 - README.md
+
+## [0.3.0] - 2026-07-02
+
+### Changed
+- use cross-platform subcommand for commands instead of unix only
+
+### Fixed
+- use relative paths for `target` in `Cargo.toml`

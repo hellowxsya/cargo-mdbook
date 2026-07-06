@@ -1,6 +1,6 @@
 [package]
 name = "cargo-mdbook"
-version = "0.2.1"
+version = "0.3.0"
 edition = "2024"
 authors = [ "hello_wxs<hello_wxs@zohomail.com>" ]
 description = "A cargo subcommand for generating MDBook documentation"
