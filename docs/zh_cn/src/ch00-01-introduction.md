@@ -3,9 +3,10 @@
 # cargo-mdbook
 **在 cargo 中内置 mdbook 的工具**
 
-[![LICENSE: MIT or APACHE](https://img.shields.io/badge/License%20MIT%20or%20APACHE-blue.svg)](LICENSE.md)
-[![VERSION: 0.1.0](https://img.shields.io/badge/version-0.1.0-fedcba.svg)]()
-[![AUTHOR: hello_wxs](https://img.shields.io/badge/author-hello_wxs-white.svg)]()
+[![版本号](https://img.shields.io/crates/v/cargo-mdbook)](https://crates.io/crates/cargo-mdbook)
+[![下载量](https://img.shields.io/crates/d/cargo-mdbook)](https://crates.io/crates/cargo-mdbook)
+[![许可证](https://img.shields.io/crates/l/cargo-mdbook)](https://codeberg.org/hello_wxs/cargo-mdbook/src/branch/main/LICENSE.md)
+[![作者](https://img.shields.io/badge/author-hello_wxs-white.svg)](https://codeberg.org/hello_wxs)
 
 </div>
 
